@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Deus que ama relacionamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1B2340;
+    --bg-mid:#232C52;
+    --bg-mid2:#2B356392;
+    --parchment:#FBF3E3;
+    --ink:#2A2013;
+    --gold:#D4A24C;
+    --gold-soft:rgba(212,162,76,0.28);
+    --cream:#F3EFE3;
+    --cream-dim:#B9C0DA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg-deep); color:var(--cream); font-family:'Lora', serif; -webkit-font-smoothing:antialiased;}
+  body{overflow-x:hidden;}
+
+  .stars{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, var(--gold-soft), transparent),
+      radial-gradient(1px 1px at 70% 60%, var(--gold-soft), transparent),
+      radial-gradient(1px 1px at 40% 80%, var(--gold-soft), transparent),
+      radial-gradient(1px 1px at 85% 20%, var(--gold-soft), transparent),
+      radial-gradient(1px 1px at 55% 45%, var(--gold-soft), transparent);
+  }
+
+  .wrap{position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 24px 100px;}
+
+  header.hero{padding:72px 0 40px; text-align:center; border-bottom:1px solid var(--gold-soft);}
+  .eyebrow{font-family:'Inter',sans-serif; letter-spacing:.18em; text-transform:uppercase; font-size:11px; color:var(--gold); margin-bottom:18px;}
+  h1{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(32px,5vw,52px); line-height:1.08; color:var(--cream); max-width:680px; margin:0 auto 18px;}
+  h1 em{font-style:italic; color:var(--gold); font-weight:400;}
+  .sub{font-family:'Lora',serif; font-style:italic; color:var(--cream-dim); font-size:16px; max-width:520px; margin:0 auto;}
+
+  nav.months{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:36px 0 8px;}
+  .month-pill{font-family:'Inter',sans-serif; font-size:12.5px; padding:8px 16px; border-radius:20px; border:1px solid var(--gold-soft); color:var(--cream-dim); background:transparent; cursor:default; letter-spacing:.02em;}
+  .month-pill.active{background:var(--gold); color:var(--bg-deep); border-color:var(--gold); font-weight:600; cursor:pointer;}
+
+  .month-label{text-align:center; font-family:'Fraunces',serif; font-size:22px; color:var(--gold); margin:28px 0 24px; font-style:italic;}
+
+  .days-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px; padding-bottom:20px;}
+  .day-seal{
+    aspect-ratio:1; border-radius:50%; border:1px solid var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:15px; color:var(--cream-dim);
+    background:var(--bg-mid); cursor:pointer; transition:all .25s ease; position:relative;
+  }
+  .day-seal.ready{border-color:var(--gold); color:var(--gold); background:radial-gradient(circle at 35% 30%, #3a3168, var(--bg-mid));}
+  .day-seal.ready:hover{transform:translateY(-3px); box-shadow:0 8px 20px rgba(212,162,76,0.25);}
+  .day-seal.active{background:var(--gold); color:var(--bg-deep); font-weight:600; border-color:var(--gold);}
+  .day-seal.pending{opacity:.35; cursor:default;}
+  .day-seal.pending:hover{transform:none; box-shadow:none;}
+
+  .letter{
+    margin-top:44px; background:var(--parchment); color:var(--ink); border-radius:6px;
+    padding:48px 44px 52px; box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    animation:unfold .5s ease;
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.02), transparent 60px);
+  }
+  @keyframes unfold{ from{opacity:0; transform:translateY(14px) scale(.99);} to{opacity:1; transform:none;} }
+
+  .letter-day{font-family:'Inter',sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#8a6a2e; margin-bottom:10px;}
+  .letter h2{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(24px,3.4vw,34px); line-height:1.15; margin-bottom:22px; color:#241a10;}
+
+  .verse-block{border-left:3px solid var(--gold); padding:4px 0 4px 20px; margin:22px 0 28px;}
+  .verse-block .ref{font-family:'Inter',sans-serif; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:#8a6a2e; margin-bottom:6px;}
+  .verse-block p{font-family:'Fraunces',serif; font-style:italic; font-size:19px; line-height:1.5; color:#2c2013;}
+
+  .letter h3{font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8a6a2e; margin:30px 0 10px;}
+  .letter p{font-size:16.5px; line-height:1.75; color:#3a2c1c; margin-bottom:14px;}
+
+  .support-verses{display:flex; flex-direction:column; gap:6px; margin:8px 0 4px;}
+  .support-verses div{font-size:14.5px; color:#5c4326; font-style:italic;}
+  .support-verses span{font-style:normal; font-family:'Inter',sans-serif; font-size:11px; color:#8a6a2e; margin-right:6px;}
+
+  .question-list{list-style:none; margin:6px 0 4px;}
+  .question-list li{font-size:16px; line-height:1.6; color:#3a2c1c; margin-bottom:10px; padding-left:22px; position:relative;}
+  .question-list li:before{content:"·"; position:absolute; left:0; color:var(--gold); font-size:22px; line-height:1;}
+
+  .steps{margin:6px 0 4px; padding-left:0; list-style:none; counter-reset:step;}
+  .steps li{counter-increment:step; font-size:16px; line-height:1.6; color:#3a2c1c; margin-bottom:12px; padding-left:32px; position:relative;}
+  .steps li:before{content:counter(step); position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#241a10; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center;}
+
+  .prayer-box{background:rgba(212,162,76,0.1); border:1px solid var(--gold-soft); border-radius:4px; padding:20px 22px; margin-top:6px;}
+  .prayer-box p{font-style:italic; margin-bottom:0; color:#3a2c1c;}
+
+  .challenge{margin-top:26px; padding-top:20px; border-top:1px dashed #c9b183;}
+  .challenge .tag{display:inline-block; font-family:'Inter',sans-serif; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; background:#241a10; color:var(--gold); padding:4px 10px; border-radius:3px; margin-bottom:10px;}
+
+  .empty-state{margin-top:44px; text-align:center; padding:60px 20px; border:1px dashed var(--gold-soft); border-radius:8px;}
+  .empty-state p{font-family:'Lora',serif; font-style:italic; color:var(--cream-dim); font-size:15px;}
+
+  footer{text-align:center; margin-top:60px; font-family:'Inter',sans-serif; font-size:11.5px; letter-spacing:.06em; color:var(--cream-dim); opacity:.6;}
+
+  nav.main-nav{display:flex; gap:10px; justify-content:center; padding:30px 0 0;}
+  .main-tab{font-family:'Inter',sans-serif; font-size:13px; padding:10px 20px; border-radius:6px; border:1px solid transparent; background:transparent; color:var(--cream-dim); cursor:pointer; letter-spacing:.02em; transition:all .2s ease;}
+  .main-tab:hover{color:var(--cream);}
+  .main-tab.active{color:var(--gold); border-bottom:2px solid var(--gold); border-radius:0;}
+
+  .section-intro{text-align:center; padding:44px 0 8px; max-width:560px; margin:0 auto;}
+  .section-title{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,4vw,36px); color:var(--cream); margin:10px 0 14px;}
+  .section-sub{color:var(--cream-dim); font-style:italic; font-size:15px; line-height:1.6;}
+
+  .form-letter{margin-top:32px; display:flex; flex-direction:column; gap:18px;}
+  .form-letter label{display:flex; flex-direction:column; gap:8px; font-family:'Inter',sans-serif; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:#8a6a2e;}
+  .form-letter input, .form-letter textarea{font-family:'Lora',serif; font-size:15.5px; padding:12px 14px; border:1px solid #d9c49a; border-radius:4px; background:#fff9ee; color:#2a2013; resize:vertical;}
+  .form-letter input:focus, .form-letter textarea:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .submit-btn{align-self:flex-start; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; background:#241a10; color:var(--gold); border:none; padding:13px 26px; border-radius:4px; cursor:pointer; transition:opacity .2s;}
+  .submit-btn:hover{opacity:.85;}
+  .form-note{font-family:'Inter',sans-serif; font-size:12.5px; color:#5c7a4f; min-height:16px;}
+
+  .testimony-list{display:flex; flex-direction:column; gap:16px; margin-top:34px;}
+  .testimony-card{background:var(--bg-mid); border:1px solid var(--gold-soft); border-radius:6px; padding:20px 22px;}
+  .testimony-card .who{font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.05em; color:var(--gold); margin-bottom:8px;}
+  .testimony-card p{font-family:'Lora',serif; font-style:italic; color:var(--cream); line-height:1.6; font-size:15px;}
+
+  .donation-letter{margin-top:32px; text-align:center;}
+  .qr-placeholder{width:200px; height:200px; margin:0 auto; border:2px dashed #c9b183; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#8a6a2e; font-family:'Inter',sans-serif;}
+  .qr-placeholder span{font-size:14px; font-weight:600; letter-spacing:.05em;}
+  .qr-placeholder small{font-size:11px; margin-top:6px; opacity:.7;}
+
+  @media (max-width:560px){
+    .letter{padding:34px 22px 38px;}
+    .days-grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));}
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Estudo bíblico diário</div>
+    <h1>O Deus que ama <em>relacionamentos</em></h1>
+    <p class="sub">Não um manual de regras. Um convite diário para conhecer — e ser conhecido por — Aquele que já bate à sua porta.</p>
+  </header>
+
+  <nav class="main-nav">
+    <button class="main-tab active" data-view="estudo">Estudo diário</button>
+    <button class="main-tab" data-view="depoimentos">Depoimentos</button>
+    <button class="main-tab" data-view="doacao">Doação</button>
+  </nav>
+
+  <section id="view-estudo" class="view">
+    <nav class="months">
+      <button class="month-pill active" data-month="agosto">Agosto</button>
+      <button class="month-pill" disabled>Setembro</button>
+      <button class="month-pill" disabled>Outubro</button>
+      <button class="month-pill" disabled>Novembro</button>
+      <button class="month-pill" disabled>Dezembro</button>
+    </nav>
+    <div class="month-label">Agosto — comece pela porta que já está sendo batida</div>
+
+    <div class="days-grid" id="daysGrid"></div>
+
+    <div id="letterArea"></div>
+  </section>
+
+  <section id="view-depoimentos" class="view" style="display:none;">
+    <div class="section-intro">
+      <div class="eyebrow">Vozes de quem já caminhou por aqui</div>
+      <h2 class="section-title">Depoimentos</h2>
+      <p class="section-sub">Se este estudo tocou você de alguma forma, conte pra gente. Sua história pode ser exatamente o que outra pessoa precisa ler hoje.</p>
+    </div>
+
+    <form class="letter form-letter" id="testimonyForm">
+      <label>Nome
+        <input type="text" name="nome" required maxlength="60" placeholder="Como você quer ser identificado">
+      </label>
+      <label>Idade
+        <input type="number" name="idade" required min="1" max="120" placeholder="Sua idade">
+      </label>
+      <label>Seu testemunho
+        <textarea name="testemunho" required maxlength="1200" rows="6" placeholder="Conte como o estudo tocou sua vida..."></textarea>
+      </label>
+      <button type="submit" class="submit-btn">Enviar testemunho</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+
+    <div id="testimonyList" class="testimony-list"></div>
+  </section>
+
+  <section id="view-doacao" class="view" style="display:none;">
+    <div class="section-intro">
+      <div class="eyebrow">Ajude a manter este espaço vivo</div>
+      <h2 class="section-title">Doação</h2>
+      <p class="section-sub">Este site é feito com carinho e mantido de forma independente. Se ele tem sido bênção pra você, considere contribuir para que continue no ar — e cresça com novos meses, novos recursos e melhorias constantes.</p>
+    </div>
+
+    <div class="letter donation-letter">
+      <div class="qr-placeholder">
+        <span>QR Code</span>
+        <small>em breve</small>
+      </div>
+      <p style="margin-top:22px;">Escaneie o código para contribuir com qualquer valor. Cada apoio ajuda a manter o site no ar e financiar melhorias — como novos meses de estudo e a seção de louvor.</p>
+      <p style="margin-top:10px; font-size:14px; color:#6b5636;">Toda contribuição é voluntária e não obrigatória para acessar o conteúdo.</p>
+    </div>
+  </section>
+
+  <footer>o deus que ama relacionamentos · protótipo em construção</footer>
+</div>
+
+<script>
+const devotionals = {
+  1: {
+    title: "Um convite, não uma exigência",
+    verseRef: "Apocalipse 3:20",
+    verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa, e cearei com ele, e ele comigo.",
+    context: "Essas palavras foram escritas à igreja de Laodiceia, uma comunidade próspera e autossuficiente, tão acomodada que já não sentia falta de Deus. É chocante perceber que, nesse cenário, é Jesus quem está do lado de fora da própria igreja — batendo, esperando ser convidado para dentro.",
+    reflection: [
+      "Repare em um detalhe simples do texto: Jesus bate e espera. Ele não arromba, não força a entrada, não invade. Isso revela algo essencial sobre a natureza d'Ele — o amor genuíno nunca se impõe, ele se oferece.",
+      "Há uma imagem antiga usada por teólogos para descrever essa porta: ela só tem maçaneta do lado de dentro. Deus construiu o relacionamento com você dessa forma de propósito — Ele poderia ter feito diferente, mas escolheu que a resposta fosse livre, não forçada.",
+      "E talvez o mais surpreendente seja o convite que vem depois: 'cearei com ele'. Não é uma visita rápida, protocolar. É a linguagem de refeição compartilhada, de tempo de qualidade, de proximidade real. No Oriente Médio antigo, comer junto era um dos atos mais íntimos que existiam entre duas pessoas.",
+      "Se você tem vivido uma fé de 'porta entreaberta' — deixando Deus participar só de alguns cômodos da sua vida — hoje é um convite para reconhecer que Ele não quer visitar, Ele quer morar."
+    ],
+    support: [
+      { ref: "Tiago 4:8", text: "Aproximai-vos de Deus, e ele se aproximará de vós." },
+      { ref: "Cantares 5:2", text: "Eu durmo, mas o meu coração vigia; a voz do meu amado é a que bate." }
+    ],
+    questions: [
+      "Existe algum 'cômodo' da minha vida onde eu ainda não deixei Deus entrar?",
+      "O que costuma me impedir de responder ao chamado d'Ele — pressa, vergonha, hábito?",
+      "Como seria minha rotina se eu tratasse meu tempo com Deus como uma refeição compartilhada, e não uma obrigação cumprida?"
+    ],
+    steps: [
+      "Escolha um horário fixo nos próximos 7 dias só para 'abrir a porta' — sem celular, sem pressa.",
+      "Antes de começar, nomeie em voz alta uma área da sua vida que você tem mantido fechada.",
+      "Termine o tempo perguntando a Deus: 'o que você gostaria que eu soubesse hoje?' — e apenas escute."
+    ],
+    prayer: "Senhor, reconheço que muitas vezes deixo você do lado de fora, ocupado demais para abrir a porta. Hoje escolho abrir — não só uma fresta, mas de verdade. Entra na minha casa, senta à minha mesa, faz parte do meu dia comum. Eu quero mais do que a tua bênção à distância; quero a tua companhia de perto.",
+    challenge: "Hoje, antes de dormir, escreva uma frase respondendo: 'a porta que eu abri para Deus hoje foi...'"
+  },
+  2: {
+    title: "Conhecido antes de nascer",
+    verseRef: "Jeremias 1:5",
+    verse: "Antes que te formasse no ventre te conheci, e antes que saísses da madre te santifiquei, e te dei por profeta às nações.",
+    context: "Deus fala isso a Jeremias no momento do seu chamado — um jovem inseguro, que logo em seguida vai responder: 'não sei falar, pois sou uma criança' (v.6). Antes de qualificar o chamado, Deus qualifica o relacionamento: 'eu te conheci' vem antes de qualquer tarefa.",
+    reflection: [
+      "Existe uma diferença enorme entre ser 'descoberto' por Deus num momento de crise e ser 'conhecido' por Ele desde sempre. O texto usa um verbo hebraico (yada) que descreve conhecimento íntimo, relacional — o mesmo usado para descrever a intimidade entre marido e mulher em Gênesis.",
+      "Isso significa que o relacionamento de Deus com você não começou na sua conversão, na sua primeira oração, ou no dia em que você 'se acertou'. Ele já estava presente, já te conhecia, antes de qualquer decisão sua.",
+      "Isso muda completamente a direção da busca espiritual: você não está correndo atrás de um Deus distante tentando ser notado. Você está respondendo a um Deus que já olhava para você antes de existir motivo algum para isso — nenhum mérito, nenhuma conquista, nenhuma boa impressão.",
+      "Muitas pessoas vivem a fé como uma tentativa de conquistar a atenção de Deus. Jeremias 1:5 inverte isso: você já tinha a atenção d'Ele. A pergunta nunca foi se Ele te notaria — é se você vai reconhecer que sempre foi notado."
+    ],
+    support: [
+      { ref: "Salmos 139:13", text: "Pois tu formaste os meus rins; tu me teceste no ventre de minha mãe." },
+      { ref: "Efésios 1:4", text: "Como também nos elegeu nele antes da fundação do mundo." }
+    ],
+    questions: [
+      "Eu vivo minha fé como quem busca conquistar atenção, ou como quem responde a um amor que já existia?",
+      "O que mudaria em mim se eu realmente cresse que fui conhecido e querido antes de qualquer mérito?",
+      "Existe alguma insegurança (como a de Jeremias: 'não sei falar') que eu uso para adiar o que Deus já colocou em mim?"
+    ],
+    steps: [
+      "Leia Jeremias 1:4-8 inteiro, prestando atenção na resposta insegura do profeta.",
+      "Escreva uma insegurança sua que você reconhece nessa mesma resposta.",
+      "Ore entregando essa insegurança, lembrando que o chamado não depende da sua capacidade, mas do conhecimento que Deus já tem de você."
+    ],
+    prayer: "Pai, é difícil compreender que fui conhecido por ti antes mesmo de existir. Perdoa-me pelas vezes em que tratei meu relacionamento contigo como uma conquista a ser feita, e não como um amor a ser recebido. Ajuda-me a viver hoje a partir da certeza de que já sou visto, já sou conhecido, já sou querido — antes de qualquer coisa que eu faça.",
+    challenge: "Escreva, num papel ou no celular, a frase: 'fui conhecido antes de nascer' — e releia sempre que a insegurança aparecer esta semana."
+  },
+  3: {
+    title: "Amigo, não apenas Senhor",
+    verseRef: "João 15:15",
+    verse: "Já não vos chamo servos, porque o servo não sabe o que faz o seu senhor; mas tenho-vos chamado amigos, porque tudo quanto ouvi de meu Pai vos tenho feito conhecer.",
+    context: "Jesus diz isso durante a última ceia, horas antes de ser preso. É um dos momentos mais íntimos dos evangelhos — e é justamente ali que Ele redefine a categoria da relação entre Ele e os discípulos: de servos para amigos.",
+    reflection: [
+      "A diferença entre servo e amigo não é de esforço, mas de acesso. O servo cumpre ordens sem entender o propósito; o amigo é incluído na intenção, no motivo, no coração por trás da instrução.",
+      "Jesus explica o critério dessa mudança: 'tudo quanto ouvi de meu Pai vos tenho feito conhecer'. Amizade, na Bíblia, está ligada a revelação — Deus não quer apenas que você obedeça, Ele quer que você compreenda, que participe do raciocínio, que conheça o coração por trás do pedido.",
+      "Isso tem uma implicação prática enorme: se você se relaciona com Deus só na lógica de servo ('o que eu preciso fazer'), você perde a melhor parte — o 'porquê' por trás de cada chamado, cada mandamento, cada direção.",
+      "E amizade, diferente de servidão, é recíproca. Jesus não apenas revela — Ele também convida à resposta, à conversa, à proximidade que não existe numa relação hierárquica pura."
+    ],
+    support: [
+      { ref: "Êxodo 33:11", text: "E falava o Senhor a Moisés face a face, como qualquer fala com o seu amigo." },
+      { ref: "Tiago 2:23", text: "E foi chamado amigo de Deus." }
+    ],
+    questions: [
+      "Minha relação com Deus hoje se parece mais com a de um servo cumprindo ordens ou a de um amigo que entende o porquê?",
+      "Eu busco entender o coração de Deus por trás dos mandamentos, ou apenas cumpro por obrigação?",
+      "O que eu faria diferente esta semana se tratasse a oração como uma conversa entre amigos, e não uma lista de pedidos?"
+    ],
+    steps: [
+      "Escolha um mandamento ou princípio bíblico que você segue 'por obrigação' e pergunte a Deus, em oração, qual é o coração por trás dele.",
+      "Hoje, ao orar, troque pedidos por conversa — conte a Deus como foi seu dia, como faria a um amigo.",
+      "Anote algo que você sinta que Deus 'revelou' a você essa semana, mesmo que pequeno."
+    ],
+    prayer: "Jesus, obrigado por me chamares amigo, e não apenas servo. Quero viver essa amizade de verdade — não só te obedecendo, mas te conhecendo, entendendo teu coração, participando da tua intimidade. Ensina-me a te tratar como quem confia, não só como quem obedece.",
+    challenge: "Hoje, em vez de uma lista de pedidos, escreva uma 'carta' contando a Deus como foi o seu dia — como faria a um amigo próximo."
+  },
+  4: {
+    title: "Ele fala primeiro",
+    verseRef: "Gênesis 3:9",
+    verse: "E chamou o Senhor Deus a Adão, e disse-lhe: Onde estás?",
+    context: "Logo após comerem do fruto proibido, Adão e Eva se escondem entre as árvores. É nesse momento de vergonha e fuga que Deus dá o primeiro passo, chamando pelo homem.",
+    reflection: [
+      "A pergunta 'onde estás?' não é geográfica — Deus sabia exatamente onde Adão se escondia. É uma pergunta relacional: um convite para sair do esconderijo, não uma acusação.",
+      "Costumamos pensar que precisamos 'nos arrumar' antes de voltar a Deus — resolver a culpa, melhorar o comportamento, para só então nos aproximarmos. Mas o padrão bíblico é o inverso: Ele busca primeiro, no meio da bagunça, antes de qualquer arrumação nossa.",
+      "Esse é um padrão que se repete do início ao fim das Escrituras: Deus toma a iniciativa de buscar. Nossa parte nunca foi convencê-lo a nos amar — é responder a um amor que já foi oferecido primeiro."
+    ],
+    support: [
+      { ref: "Lucas 19:10", text: "Porque o Filho do homem veio buscar e salvar o que se havia perdido." },
+      { ref: "Romanos 5:8", text: "Mas Deus prova o seu amor para conosco, em que Cristo morreu por nós, sendo nós ainda pecadores." }
+    ],
+    questions: [
+      "Existe alguma área da minha vida onde tenho me escondido de Deus por vergonha?",
+      "Eu espero 'me arrumar' antes de me aproximar d'Ele, ou consigo vir a Ele como estou agora?",
+      "Como seria minha semana se eu acreditasse que Deus já está me chamando pelo nome, mesmo no meio da minha falha?"
+    ],
+    steps: [
+      "Identifique uma área específica onde você tem evitado a presença de Deus.",
+      "Em oração, responda conscientemente ao chamado 'onde estás?' — seja honesto sobre onde você está.",
+      "Não espere se sentir 'pronto' para orar hoje — venha exatamente como está."
+    ],
+    prayer: "Senhor, muitas vezes me escondo por vergonha ou medo. Obrigado por seres tu quem dá o primeiro passo, sempre. Aqui estou, sem me esconder mais. Recebe-me como estou, não como eu gostaria de estar.",
+    challenge: "Hoje, ao invés de esconder algo de Deus em oração, traga isso abertamente para Ele, mesmo que seja desconfortável."
+  },
+  5: {
+    title: "Um Pai que corre ao encontro",
+    verseRef: "Lucas 15:20",
+    verse: "E, quando ainda estava longe, viu-o seu pai, e se moveu de íntima compaixão e, correndo, lançou-se-lhe ao pescoço, e o beijou.",
+    context: "Na parábola do filho pródigo, o filho mais novo volta para casa ensaiando um discurso de arrependimento, esperando talvez ser recebido como empregado. Mas antes que ele diga qualquer palavra, o pai já está correndo em sua direção.",
+    reflection: [
+      "Repare na sequência: o filho 'ainda estava longe' quando o pai o viu. Isso significa que o pai estava observando o horizonte, esperando, atento — não parado indiferente esperando um pedido de desculpas formal.",
+      "Na cultura da época, um homem de posição correr era considerado indigno — exigia levantar as vestes e expor as pernas. O pai abre mão da própria dignidade social para chegar mais rápido ao filho. É esse o tamanho da pressa de Deus em te alcançar.",
+      "O filho nem termina seu discurso preparado — o pai já está abraçando, já está celebrando. Isso revela que a restauração do relacionamento não depende de um discurso perfeito da nossa parte, mas da disposição de voltar."
+    ],
+    support: [
+      { ref: "Salmos 103:13", text: "Como um pai se compadece de seus filhos, assim o Senhor se compadece daqueles que o temem." },
+      { ref: "Isaías 55:7", text: "Volte-se para o Senhor, que terá misericórdia dele." }
+    ],
+    questions: [
+      "Tenho adiado voltar a Deus por achar que preciso de um 'discurso perfeito' antes de me aproximar?",
+      "Consigo imaginar Deus correndo em minha direção, ou ainda o vejo como alguém distante e de braços cruzados?",
+      "O que significaria para mim, hoje, parar de ensaiar desculpas e simplesmente voltar?"
+    ],
+    steps: [
+      "Se você tem se afastado de Deus, dê hoje o primeiro passo de volta, por menor que seja.",
+      "Não espere ter as palavras certas — apenas comece a se aproximar.",
+      "Agradeça a Deus por Ele correr em sua direção antes mesmo de você merecer."
+    ],
+    prayer: "Pai, obrigado por correres ao meu encontro mesmo quando eu ainda estava longe. Eu não preciso de um discurso perfeito para voltar a ti — só preciso dar o primeiro passo. Aqui estou, voltando para casa.",
+    challenge: "Pense em uma pessoa que você também poderia 'correr ao encontro' hoje — um gesto de reconciliação que reflita o coração do Pai."
+  },
+  6: {
+    title: "Ele conhece seus pensamentos",
+    verseRef: "Salmos 139:2",
+    verse: "Tu sabes o meu assentar e o meu levantar; de longe entendes o meu pensamento.",
+    context: "O Salmo 139 é uma das reflexões mais profundas da Bíblia sobre a onisciência de Deus — não como vigilância ameaçadora, mas como conhecimento íntimo e afetuoso.",
+    reflection: [
+      "Não existe superficialidade na forma como Deus te conhece. Ele não se relaciona apenas com a versão que você mostra publicamente — Ele conhece seus pensamentos mais internos, inclusive os que você nunca verbalizou a ninguém.",
+      "Para muitos, essa ideia soa assustadora — como se fôssemos vigiados. Mas o tom do Salmo 139 não é de ameaça, é de espanto maravilhado: 'tal conhecimento é maravilhoso demais para mim' (v.6). O salmista se sente amado, não julgado, por ser tão conhecido.",
+      "Existe uma libertação profunda nisso: você não precisa performar diante de Deus. Ele já sabe o que você pensaria de esconder — e ainda assim escolhe permanecer em relacionamento com você."
+    ],
+    support: [
+      { ref: "Hebreus 4:13", text: "E não há criatura alguma encoberta diante dele." },
+      { ref: "1 Samuel 16:7", text: "O Senhor olha para o coração." }
+    ],
+    questions: [
+      "Existe algum pensamento que eu tenho evitado levar a Deus por medo de julgamento?",
+      "Eu vivo a fé tentando 'parecer bem' diante de Deus, ou sendo real com Ele?",
+      "Como mudaria minha oração se eu abraçasse a ideia de que já sou totalmente conhecido e ainda assim amado?"
+    ],
+    steps: [
+      "Traga a Deus, em oração, um pensamento que normalmente você esconderia.",
+      "Resista ao impulso de 'filtrar' suas palavras ao orar hoje.",
+      "Agradeça por Ele te conhecer completamente e, mesmo assim, permanecer perto."
+    ],
+    prayer: "Senhor, tu já sabes tudo sobre mim — meus pensamentos mais escondidos, minhas intenções mais confusas. Ainda assim, escolhes me amar. Isso me dá coragem de ser real contigo hoje, sem máscaras.",
+    challenge: "Hoje, pratique um momento de oração totalmente honesta, sem filtrar nenhum pensamento antes de trazê-lo a Deus."
+  },
+  7: {
+    title: "Descanso, não performance",
+    verseRef: "Mateus 11:28",
+    verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",
+    context: "Jesus fala isso num contexto onde os líderes religiosos da época haviam transformado a fé em um sistema pesado de regras. O convite dele é radicalmente diferente: não vem carregado de exigências, vem oferecendo alívio.",
+    reflection: [
+      "Muitas tradições religiosas giram em torno de performance: fazer o suficiente, orar o bastante, ser bom o necessário para agradar a divindade. Jesus inverte essa lógica completamente — Ele convida quem já está cansado, não quem já está pronto.",
+      "'Vinde a mim' não tem pré-requisitos. Não diz 'primeiro se organizem, depois venham'. O convite é para vir exatamente no estado em que você está — cansado, sobrecarregado, sem forças.",
+      "Relacionamento com Deus não exige que você chegue 'pronto'. Na verdade, é frequentemente no cansaço, na fraqueza reconhecida, que a intimidade mais profunda com Ele acontece."
+    ],
+    support: [
+      { ref: "2 Coríntios 12:9", text: "A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza." },
+      { ref: "Salmos 23:2", text: "Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas." }
+    ],
+    questions: [
+      "Em que área tenho tentado 'merecer' o amor de Deus através de esforço e desempenho?",
+      "O que significaria vir a Deus hoje exatamente como estou, sem tentar parecer mais forte do que sou?",
+      "Existe um cansaço espiritual que tenho carregado sozinho, sem entregar a Ele?"
+    ],
+    steps: [
+      "Identifique uma área em que você tem tentado 'merecer' o amor de Deus através de esforço.",
+      "Entregue essa carga especificamente em oração hoje, nomeando-a.",
+      "Reserve um momento de descanso real — sem agenda espiritual, apenas presença."
+    ],
+    prayer: "Jesus, venho a ti cansado, sem forças para continuar performando. Recebo teu descanso hoje — não porque mereço, mas porque tu convidas. Ensina-me a viver a fé como alívio, não como fardo.",
+    challenge: "Hoje, faça uma pausa consciente de 10 minutos apenas para descansar na presença de Deus, sem pedir nada."
+  },
+  8: {
+    title: "Ele fala através da Sua Palavra",
+    verseRef: "Hebreus 4:12",
+    verse: "Porque a palavra de Deus é viva, e eficaz, e mais penetrante do que espada alguma de dois gumes.",
+    context: "O autor de Hebreus descreve a Escritura não como um texto antigo e estático, mas como algo vivo — capaz de agir, atravessar, transformar quem a recebe com sinceridade.",
+    reflection: [
+      "A Bíblia não é apenas um manual de regras distante — é uma das formas principais pelas quais Deus fala hoje. Quando lemos com o coração aberto, não estamos apenas estudando história religiosa; estamos ouvindo a voz d'Ele.",
+      "A imagem da 'espada de dois gumes' sugere algo que não fica na superfície — que penetra, que revela o que está escondido. Muitas vezes um versículo lido centenas de vezes de repente 'fala' de um jeito novo, exatamente na hora certa.",
+      "Isso muda a forma como abordamos a leitura bíblica: não como uma tarefa a cumprir, mas como um espaço de escuta — perguntando, antes de ler, 'o que você quer me dizer hoje?'"
+    ],
+    support: [
+      { ref: "Salmos 119:105", text: "Lâmpada para os meus pés é tua palavra, e luz para o meu caminho." },
+      { ref: "2 Timóteo 3:16", text: "Toda a Escritura é divinamente inspirada, e proveitosa." }
+    ],
+    questions: [
+      "Eu costumo ler a Bíblia como tarefa a cumprir ou como espaço de escuta?",
+      "Existe algum versículo que já 'falou' comigo de um jeito inesperado? O que ele revelou?",
+      "Como posso tornar minha leitura de hoje mais uma conversa do que um estudo?"
+    ],
+    steps: [
+      "Escolha um versículo curto para meditar ao longo do dia, repetindo-o mentalmente em pausas.",
+      "Antes de ler a Bíblia hoje, pergunte a Deus: 'o que você quer me dizer?'",
+      "Anote qualquer pensamento ou impressão que surgir durante a leitura, mesmo que pareça simples."
+    ],
+    prayer: "Senhor, abre meus ouvidos espirituais para ouvir tua voz na tua Palavra hoje. Que ela não seja apenas texto para mim, mas encontro contigo.",
+    challenge: "Escolha um versículo e carregue-o com você o dia inteiro, repetindo-o em momentos de pausa."
+  },
+  9: {
+    title: "Ele fala através da criação",
+    verseRef: "Salmos 19:1",
+    verse: "Os céus declaram a glória de Deus e o firmamento anuncia a obra das suas mãos.",
+    context: "Antes de existir qualquer texto sagrado escrito, a criação já testemunhava sobre Deus. O salmista observa o céu e reconhece nele uma linguagem silenciosa, mas constante.",
+    reflection: [
+      "Um pôr do sol, o mar, as estações do ano — tudo isso comunica algo sobre o caráter de Deus: sua grandeza, sua ordem, sua beleza, sua fidelidade em manter o dia e a noite se sucedendo.",
+      "Diferente da linguagem verbal, essa comunicação é constante e universal — 'não há linguagem, nem há palavras, onde se não ouça a sua voz' (v.3). Não é preciso saber ler hebraico ou grego para perceber Deus na criação.",
+      "Cultivar o hábito de observar a criação com atenção espiritual é uma forma simples e acessível de se aproximar de Deus — especialmente em dias corridos onde outras formas de encontro parecem difíceis."
+    ],
+    support: [
+      { ref: "Romanos 1:20", text: "Os atributos invisíveis de Deus... claramente se reconhecem, sendo compreendidos pelas coisas que estão criadas." },
+      { ref: "Jó 12:7-8", text: "Pergunta agora às alimárias, e elas te ensinarão; e às aves dos céus, e elas to farão saber." }
+    ],
+    questions: [
+      "Quando foi a última vez que percebi Deus através de algo na natureza?",
+      "Tenho pressa demais no dia a dia para notar essa 'linguagem silenciosa' da criação?",
+      "O que a criação ao meu redor hoje pode estar revelando sobre o caráter de Deus?"
+    ],
+    steps: [
+      "Observe algo na natureza por 2 minutos hoje — o céu, uma árvore, o vento.",
+      "Pergunte a Deus o que Ele quer te dizer através daquilo.",
+      "Anote uma palavra ou sensação que surgir durante essa observação."
+    ],
+    prayer: "Pai, abre meus olhos para te ver na criação ao meu redor. Que eu não passe apressado pelos sinais silenciosos da tua grandeza espalhados no meu dia.",
+    challenge: "Tire uma foto de algo na natureza hoje que te lembre de um atributo de Deus, e guarde como lembrete."
+  },
+  10: {
+    title: "Ele fala através de outras pessoas",
+    verseRef: "Provérbios 27:17",
+    verse: "Ferro com ferro se aguça; assim o homem aguça o rosto do seu amigo.",
+    context: "Provérbios frequentemente descreve a sabedoria como algo recebido em comunidade, não isoladamente. Esse versículo em particular fala do papel formativo das relações humanas.",
+    reflection: [
+      "Nem sempre a voz de Deus chega de forma direta e sobrenatural. Muitas vezes Ele fala através de um conselho sincero, de uma palavra de incentivo, ou até de uma correção vinda de alguém que você confia.",
+      "Isso exige humildade — reconhecer que Deus pode usar pessoas imperfeitas, às vezes até desconhecidas, para comunicar algo que você precisa ouvir. Rejeitar toda crítica ou conselho pode significar rejeitar uma forma legítima de Deus falar.",
+      "Ao mesmo tempo, isso nos convida a sermos essa voz para outros — disponíveis para 'aguçar' quem está ao nosso redor com verdade e cuidado, refletindo o próprio caráter de Deus."
+    ],
+    support: [
+      { ref: "Provérbios 15:22", text: "Fracassam os projetos onde não há conselho." },
+      { ref: "Gálatas 6:1", text: "Se algum homem for surpreendido nalguma ofensa, vós, que sois espirituais, encaminhai o tal com espírito de mansidão." }
+    ],
+    questions: [
+      "Alguém recentemente me disse algo que, olhando com atenção, pode ter sido Deus falando comigo?",
+      "Eu costumo receber conselhos com humildade ou defensividade?",
+      "Tenho sido, para alguém próximo, uma voz que aguça com verdade e cuidado?"
+    ],
+    steps: [
+      "Pense em algo que alguém te disse recentemente e reavalie com um olhar espiritual.",
+      "Peça a Deus discernimento para reconhecer a voz d'Ele através de outras pessoas.",
+      "Considere ser essa voz de incentivo para alguém hoje."
+    ],
+    prayer: "Senhor, dá-me discernimento para reconhecer tua voz vinda de outras pessoas, e humildade para recebê-la sem defensividade. Usa-me também para ser essa voz para alguém que precisa hoje.",
+    challenge: "Envie uma mensagem de incentivo sincero para alguém hoje, confiando que Deus pode usar suas palavras."
+  },
+  11: {
+    title: "O Espírito Santo como companhia constante",
+    verseRef: "João 14:16",
+    verse: "E eu rogarei ao Pai, e ele vos dará outro Consolador, para que fique convosco para sempre.",
+    context: "Jesus fala isso pouco antes de sua morte, preparando os discípulos para sua partida física. A promessa não é de abandono, mas de uma presença ainda mais próxima e permanente.",
+    reflection: [
+      "Relacionamento pressupõe presença contínua, não visitas ocasionais. A vinda do Espírito Santo é a prova de que Deus não quer apenas te visitar de vez em quando — Ele quer habitar em você permanentemente.",
+      "A palavra 'Consolador' carrega o sentido de alguém chamado para ficar ao lado, para apoiar, aconselhar e confortar em cada circunstância — não apenas nos momentos de crise, mas na rotina comum.",
+      "Isso significa que você nunca está genuinamente sozinho, mesmo quando se sente assim. A presença do Espírito não depende do seu sentimento — Ele permanece, independente das suas emoções momentâneas."
+    ],
+    support: [
+      { ref: "Romanos 8:26", text: "O Espírito ajuda as nossas fraquezas." },
+      { ref: "Gálatas 5:25", text: "Se vivemos em Espírito, andemos também em Espírito." }
+    ],
+    questions: [
+      "Eu vivo consciente da presença do Espírito Santo no meu dia a dia, ou só me lembro d'Ele em crises?",
+      "O que mudaria se eu tratasse cada decisão do dia como uma oportunidade de andar 'em Espírito'?",
+      "Em que momento recente eu me senti sozinho, mas na verdade não estava?"
+    ],
+    steps: [
+      "Ao longo do dia, lembre-se conscientemente: 'eu não estou sozinho, o Espírito está comigo agora'.",
+      "Antes de uma decisão hoje, peça a orientação do Espírito Santo especificamente.",
+      "Agradeça pela companhia constante, mesmo em tarefas simples e rotineiras."
+    ],
+    prayer: "Espírito Santo, obrigado por seres minha companhia constante, não apenas nos momentos difíceis. Ajuda-me a viver consciente da tua presença em cada parte do meu dia comum.",
+    challenge: "Escolha três momentos do dia hoje (manhã, tarde, noite) para lembrar conscientemente: 'o Espírito está comigo agora'."
+  },
+  12: {
+    title: "Ele se importa com os detalhes",
+    verseRef: "Mateus 10:30",
+    verse: "E até mesmo os cabelos da vossa cabeça estão todos contados.",
+    context: "Jesus fala isso ensinando sobre o cuidado do Pai, no contexto de encorajar os discípulos a não temerem, pois são valiosos aos olhos de Deus até nos menores detalhes.",
+    reflection: [
+      "Um relacionamento superficial não se importa com detalhes — só acompanha os grandes eventos. Mas Deus conhece até os menores aspectos da sua vida, não porque precisa dessa informação, mas porque genuinamente se importa.",
+      "A imagem dos cabelos contados é hiperbólica de propósito — comunica um nível de atenção que humanamente pareceria impossível de sustentar, mas que Jesus atribui ao cuidado do Pai por cada pessoa.",
+      "Isso é um convite a trazer a Deus não apenas as grandes crises da vida, mas também os detalhes pequenos e aparentemente sem importância — porque nada é pequeno demais para Ele."
+    ],
+    support: [
+      { ref: "Lucas 12:6-7", text: "Não se vendem cinco pardais por dois ceitis? E nenhum deles está esquecido diante de Deus." },
+      { ref: "Salmos 56:8", text: "Tu contaste as minhas vagueações; põe as minhas lágrimas no teu odre." }
+    ],
+    questions: [
+      "Costumo trazer a Deus só as grandes questões, ou também os detalhes pequenos do meu dia?",
+      "O que significaria para mim saber que nenhum detalhe da minha vida é insignificante demais para Deus?",
+      "Existe algo pequeno acontecendo hoje que eu poderia compartilhar com Ele agora?"
+    ],
+    steps: [
+      "Compartilhe com Deus em oração um detalhe pequeno do seu dia que normalmente não mencionaria.",
+      "Observe, ao longo do dia, sinais de cuidado de Deus em coisas simples.",
+      "Agradeça especificamente por um detalhe, não apenas de forma genérica."
+    ],
+    prayer: "Senhor, obrigado por te importares até com os detalhes da minha vida. Ajuda-me a trazer a ti não só as grandes crises, mas também as pequenas coisas do meu cotidiano.",
+    challenge: "Hoje, mantenha um pequeno registro (mental ou escrito) de três 'detalhes' que você percebe como cuidado de Deus."
+  },
+  13: {
+    title: "Ele não desiste",
+    verseRef: "Filipenses 1:6",
+    verse: "Tendo por certo isto mesmo: que aquele que em vós começou a boa obra a aperfeiçoará até ao dia de Jesus Cristo.",
+    context: "Paulo escreve essa carta da prisão, em circunstâncias difíceis, mas com uma confiança firme no compromisso contínuo de Deus com os crentes filipenses.",
+    reflection: [
+      "Relacionamentos humanos às vezes terminam quando ficam difíceis. Mas o relacionamento de Deus com você não segue esse padrão — Ele se compromete a completar o que começou, mesmo quando você tropeça no caminho.",
+      "A palavra 'aperfeiçoará' indica um processo contínuo, não um evento único. Deus não desiste no primeiro erro nem espera perfeição instantânea — Ele trabalha ao longo do tempo, com paciência.",
+      "Isso deveria trazer descanso para quem se sente 'um projeto abandonado' espiritualmente. A obra que Deus começou em você continua, mesmo em temporadas onde você não sente progresso algum."
+    ],
+    support: [
+      { ref: "2 Timóteo 2:13", text: "Se formos infiéis, ele permanece fiel; não pode negar-se a si mesmo." },
+      { ref: "Salmos 138:8", text: "O Senhor aperfeiçoará o que me concerne." }
+    ],
+    questions: [
+      "Tenho me sentido um 'projeto abandonado' espiritualmente em algum momento recente?",
+      "O que mudaria se eu confiasse que Deus continua trabalhando em mim mesmo quando não sinto progresso?",
+      "Existe uma área da minha vida onde preciso lembrar que Deus ainda não terminou?"
+    ],
+    steps: [
+      "Identifique uma área onde você se sente estagnado espiritualmente.",
+      "Ore reconhecendo que Deus continua trabalhando ali, mesmo sem sinais visíveis.",
+      "Registre esse compromisso para revisitar daqui a algumas semanas."
+    ],
+    prayer: "Pai, obrigado por não desistires de mim, mesmo nos meus dias mais difíceis. Confio que continuas trabalhando em mim, mesmo quando não vejo progresso.",
+    challenge: "Escreva uma carta curta para você mesmo, lembrando que a obra de Deus em você ainda está em andamento."
+  },
+  14: {
+    title: "Intimidade na oração",
+    verseRef: "Mateus 6:6",
+    verse: "Mas tu, quando orares, entra no teu aposento e, fechando a tua porta, ora a teu Pai que está em secreto.",
+    context: "Jesus ensina sobre oração contrastando a prática pública e performática dos fariseus da época com um modelo íntimo e privado.",
+    reflection: [
+      "Oração não é apenas um mecanismo de pedido — é o espaço de maior intimidade no relacionamento com Deus. É onde você se despe das aparências e fala com quem realmente te conhece.",
+      "A instrução de 'fechar a porta' sugere algo além do espaço físico: é um convite a deixar de fora as distrações, as performances, as preocupações com o que os outros pensam.",
+      "Nesse lugar 'secreto', a recompensa não é externa — é a própria proximidade com o Pai. Muitas vezes buscamos resultados visíveis da oração, mas o maior ganho é o encontro em si."
+    ],
+    support: [
+      { ref: "Salmos 62:8", text: "Confia nele em todo o tempo, ó povo; derrama teu coração perante ele." },
+      { ref: "Marcos 1:35", text: "Levantando-se de manhã, ainda bem de madrugada, saiu e foi para um lugar deserto, e ali orava." }
+    ],
+    questions: [
+      "Minha oração costuma ser mais performática (pensando em como soa) ou genuinamente íntima?",
+      "Tenho um 'lugar secreto' de oração na minha rotina, ou ela acontece só de forma esporádica?",
+      "O que significaria para mim orar hoje sem pedir nada, apenas para estar com Deus?"
+    ],
+    steps: [
+      "Reserve um momento a sós, sem distrações, apenas para conversar com Deus.",
+      "Resista à tentação de encher a oração só de pedidos — inclua também silêncio e escuta.",
+      "Escolha um lugar físico específico que se torne seu 'aposento' de oração nos próximos dias."
+    ],
+    prayer: "Pai, ensina-me a orar não apenas pedindo, mas simplesmente estando contigo. Que meu tempo de oração seja um encontro real, não uma performance.",
+    challenge: "Hoje, ore por 5 minutos sem fazer nenhum pedido — apenas silêncio, gratidão e presença."
+  },
+  15: {
+    title: "Ele deseja sua confiança",
+    verseRef: "Provérbios 3:5",
+    verse: "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",
+    context: "Este é um dos versículos centrais do livro de Provérbios, escrito como conselho paternal para uma vida guiada pela sabedoria e confiança em Deus, não na própria razão isolada.",
+    reflection: [
+      "Todo relacionamento saudável se constrói sobre confiança. Deus não pede fé cega e irracional — Ele pede confiança baseada em quem Ele já provou ser ao longo da história e da sua própria vida.",
+      "'Não te estribes no teu próprio entendimento' não significa abandonar a razão, mas reconhecer seus limites. Existem situações onde nossa perspectiva é limitada demais para enxergar o quadro completo.",
+      "Confiar é, na prática, reconhecer que Deus enxerga o que você ainda não vê — e escolher agir com base nisso, mesmo quando a lógica humana pediria outra direção."
+    ],
+    support: [
+      { ref: "Isaías 55:8-9", text: "Os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos os meus caminhos." },
+      { ref: "Salmos 37:5", text: "Entrega o teu caminho ao Senhor; confia nele, e ele o fará." }
+    ],
+    questions: [
+      "Existe uma situação atual onde estou tentando resolver tudo sozinho, sem confiar em Deus?",
+      "O que significa, na prática, 'não me estribar no meu próprio entendimento' hoje?",
+      "Como minha confiança em Deus mudaria minhas decisões nesta semana?"
+    ],
+    steps: [
+      "Identifique uma preocupação atual e conscientemente a entregue a Deus hoje.",
+      "Escreva a preocupação num papel como sinal físico de entrega.",
+      "Revise essa entrega em oração ao longo da semana, resistindo à tentação de retomar o controle."
+    ],
+    prayer: "Senhor, escolho confiar em ti mesmo quando não entendo o caminho. Ajuda-me a soltar o controle e descansar na tua sabedoria, que é maior que a minha.",
+    challenge: "Escreva uma preocupação específica num papel e ore entregando-a a Deus conscientemente."
+  },
+  16: {
+    title: "Um Deus que se emociona por você",
+    verseRef: "Sofonias 3:17",
+    verse: "Ele se alegrará em ti com alegria, calar-se-á por seu amor, regozijar-se-á em ti com júbilo.",
+    context: "Esse versículo aparece em meio a um livro profético que trata bastante de juízo — o que torna essa passagem ainda mais surpreendente: em meio a tudo, Deus é descrito cantando de alegria por seu povo.",
+    reflection: [
+      "Deus não se relaciona com você de forma fria ou distante. O texto descreve genuína alegria, celebração — algo muito diferente da imagem de um Deus apenas julgador e distante.",
+      "A expressão 'calar-se-á por seu amor' sugere um amor tão profundo que chega a silenciar diante de você, como quem observa maravilhado. É uma imagem quase inimaginável de intimidade divina.",
+      "Se sua imagem de Deus tem sido predominantemente de cobrança ou distância, esse versículo convida a uma correção: Ele sente alegria genuína pela sua existência, não apenas tolerância."
+    ],
+    support: [
+      { ref: "Isaías 62:5", text: "Como o noivo se alegra com a noiva, assim se alegrará contigo o teu Deus." },
+      { ref: "Salmos 149:4", text: "O Senhor tem prazer no seu povo." }
+    ],
+    questions: [
+      "Minha imagem de Deus é mais de um juiz distante ou de alguém que se alegra genuinamente por mim?",
+      "Como eu me sentiria sabendo que Deus canta de alegria por minha causa?",
+      "O que mudaria na minha oração se eu viesse esperando alegria, não só correção?"
+    ],
+    steps: [
+      "Hoje, tente imaginar Deus se alegrando com algo simples que você fez.",
+      "Agradeça por essa proximidade emocional, não apenas funcional.",
+      "Releia o versículo em voz alta, deixando a imagem penetrar."
+    ],
+    prayer: "Senhor, é surpreendente saber que te alegras em mim, que cantas por minha causa. Ajuda-me a receber esse amor sem desconfiança, sabendo que sou motivo de alegria para ti.",
+    challenge: "Escreva uma frase respondendo: 'se Deus cantasse hoje por minha causa, seria por causa de...'"
+  },
+  17: {
+    title: "Aliança, não contrato",
+    verseRef: "Jeremias 31:33",
+    verse: "Porei a minha lei no seu interior, e a escreverei em seu coração; e eu serei o seu Deus, e eles serão o meu povo.",
+    context: "Deus promete, através do profeta Jeremias, uma nova aliança — diferente da anterior, baseada em tábuas de pedra — que seria escrita no próprio coração do povo.",
+    reflection: [
+      "Um contrato termina quando as condições deixam de ser cumpridas. Uma aliança é um compromisso de identidade e permanência, que vai além do desempenho de uma das partes.",
+      "Deus não fez um contrato condicional com você, revisado a cada falha. Ele fez uma aliança de pertencimento — 'eu serei o seu Deus, e eles serão o meu povo' — uma identidade, não uma transação.",
+      "Isso muda a motivação por trás da obediência: não é medo de perder um contrato, mas resposta a um pertencimento já garantido."
+    ],
+    support: [
+      { ref: "Ezequiel 36:26", text: "Também vos darei um coração novo, e porei dentro de vós um espírito novo." },
+      { ref: "Hebreus 8:10", text: "Porei as minhas leis no seu entendimento, e as escreverei em seus corações." }
+    ],
+    questions: [
+      "Eu vivo minha fé como quem cumpre um contrato condicional, ou como quem pertence a uma aliança?",
+      "O que mudaria se eu obedecesse a Deus por pertencimento, e não por medo de 'perder o contrato'?",
+      "Como a ideia de aliança muda a forma como encaro minhas falhas espirituais?"
+    ],
+    steps: [
+      "Reflita sobre a diferença entre servir Deus 'por obrigação' e viver com Ele 'por pertencimento'.",
+      "Identifique uma área onde você tem tratado a fé como contrato condicional.",
+      "Ore reafirmando seu pertencimento a Deus, independente de desempenho recente."
+    ],
+    prayer: "Pai, obrigado por seres meu Deus e eu ser teu, numa aliança que não depende da minha perfeição. Ajuda-me a viver a partir do pertencimento, não do medo.",
+    challenge: "Escreva a frase 'eu pertenço a Deus' num lugar visível como lembrete para esta semana."
+  },
+  18: {
+    title: "Ele restaura o que foi quebrado",
+    verseRef: "Joel 2:25",
+    verse: "E vos restituirei os anos que foram comidos pela locusta.",
+    context: "O profeta Joel fala num contexto de destruição agrícola causada por uma praga de gafanhotos — uma metáfora poderosa para perdas que parecem irreversíveis.",
+    reflection: [
+      "Relacionamento com Deus inclui restauração — Ele não apenas perdoa o passado, Ele se propõe ativamente a restaurar o que foi perdido nele, não apenas 'seguir em frente' ignorando a perda.",
+      "A imagem dos 'anos comidos pela locusta' fala de tempo que parece irrecuperável — oportunidades perdidas, relacionamentos desgastados, anos vividos de forma distante de Deus.",
+      "A promessa não é de apagar o passado, mas de restituir — trazer de volta valor, propósito e fruto mesmo daquilo que parecia definitivamente perdido."
+    ],
+    support: [
+      { ref: "Isaías 61:3", text: "Para lhes dar a beleza em vez de cinzas." },
+      { ref: "Rute 1:20-21 / Rute 4:14-15", text: "Contexto de restauração após grande perda na vida de Rute e Noemi." }
+    ],
+    questions: [
+      "Existe algo em minha vida que sinto como 'anos perdidos' que preciso entregar a Deus?",
+      "Eu realmente creio que Deus pode restaurar o que considero irrecuperável?",
+      "O que mudaria se eu esperasse restauração ativa, e não apenas resignação com a perda?"
+    ],
+    steps: [
+      "Nomeie algo em sua vida que você considera 'perdido' ou 'desperdiçado'.",
+      "Entregue essa área a Deus especificamente em oração hoje.",
+      "Escreva uma expectativa concreta de restauração para essa área."
+    ],
+    prayer: "Senhor, creio que podes restaurar o que a vida tomou de mim. Entrego a ti os anos e as áreas que considero perdidos, confiando na tua capacidade de restituir.",
+    challenge: "Escreva uma carta breve para o 'você' de alguns anos atrás, imaginando o que Deus quer restaurar."
+  },
+  19: {
+    title: "Ele se revela em Jesus",
+    verseRef: "João 14:9",
+    verse: "Há tanto tempo que estou convosco, e não me tens conhecido, Filipe? Quem me vê a mim vê o Pai.",
+    context: "Filipe pede a Jesus para 'mostrar o Pai', e Jesus responde apontando para si mesmo — sua vida, seu caráter, suas ações são a revelação mais clara de quem Deus é.",
+    reflection: [
+      "Se você quer saber como é o coração de Deus, olhe para Jesus — sua compaixão pelos feridos, sua paciência com os que erravam, sua proximidade com os marginalizados da sociedade.",
+      "Isso corrige imagens distorcidas de Deus que às vezes carregamos — de um juiz frio, distante, pronto para punir. Jesus é o rosto visível do caráter invisível do Pai.",
+      "Toda vez que você lê os evangelhos e observa como Jesus tratava as pessoas — com dignidade, verdade e amor — você está, na prática, conhecendo melhor quem Deus realmente é."
+    ],
+    support: [
+      { ref: "Colossenses 1:15", text: "O qual é imagem do Deus invisível." },
+      { ref: "Hebreus 1:3", text: "O qual, sendo o resplendor da sua glória, e a expressa imagem da sua pessoa." }
+    ],
+    questions: [
+      "Minha imagem de Deus se parece mais com o caráter de Jesus, ou com ideias que absorvi de outros lugares?",
+      "Existe algum aspecto do caráter de Jesus nos evangelhos que me surpreende ou desafia minha visão de Deus?",
+      "Como conhecer melhor Jesus poderia corrigir alguma imagem distorcida que carrego sobre Deus?"
+    ],
+    steps: [
+      "Leia hoje uma passagem dos evangelhos observando especificamente como Jesus tratava as pessoas.",
+      "Anote um traço do caráter de Jesus que revela algo sobre o coração do Pai.",
+      "Ore pedindo que essa revelação corrija qualquer imagem distorcida de Deus que você carregue."
+    ],
+    prayer: "Jesus, ao te conhecer, quero conhecer melhor o coração do Pai. Corrige em mim qualquer imagem distorcida de Deus que eu tenha carregado.",
+    challenge: "Escolha um capítulo dos evangelhos para ler hoje com essa pergunta em mente: 'o que isso me revela sobre o Pai?'"
+  },
+  20: {
+    title: "Chamado pelo nome",
+    verseRef: "Isaías 43:1",
+    verse: "Não temas, porque eu te remi; chamei-te pelo teu nome, tu és meu.",
+    context: "Deus fala isso ao povo de Israel em meio a um período de exílio e incerteza, reafirmando a relação pessoal e o pertencimento, apesar das circunstâncias difíceis.",
+    reflection: [
+      "Deus não te trata como número em uma multidão. Ele te chama pelo nome — reconhece sua individualidade, sua história única, sua identidade específica.",
+      "Em contextos de crise ou exílio, é fácil se sentir anônimo, esquecido em meio a tantas outras pessoas e problemas. Esse versículo confronta diretamente esse sentimento.",
+      "'Tu és meu' é uma declaração de posse afetuosa, não de controle — o tipo de pertencimento que traz segurança, não opressão."
+    ],
+    support: [
+      { ref: "João 10:3", text: "Chama pelo nome as suas ovelhas." },
+      { ref: "Apocalipse 2:17", text: "Um novo nome escrito, o qual ninguém conhece senão aquele que o recebe." }
+    ],
+    questions: [
+      "Em algum momento recente eu me senti anônimo ou esquecido por Deus?",
+      "O que significaria para mim viver com a certeza de que sou chamado pelo nome, não tratado como número?",
+      "Como a ideia de 'pertencimento' (tu és meu) muda minha segurança emocional hoje?"
+    ],
+    steps: [
+      "Escreva seu nome em um papel e, ao lado, escreva 'Deus me chama assim'.",
+      "Guarde esse papel como lembrete visual nos próximos dias.",
+      "Ore agradecendo especificamente por ser conhecido individualmente, não anonimamente."
+    ],
+    prayer: "Senhor, obrigado por me conhecer pelo nome, não como mais um em meio à multidão. Ajuda-me a viver com a segurança de que eu te pertenço.",
+    challenge: "Hoje, chame alguém próximo pelo nome de forma intencional, como um pequeno reflexo desse cuidado individual."
+  },
+  21: {
+    title: "Presença em meio à dor",
+    verseRef: "Salmos 34:18",
+    verse: "Perto está o Senhor dos que têm o coração quebrantado, e salva os contritos de espírito.",
+    context: "O Salmo 34 é atribuído a Davi num momento de grande perigo e humilhação pessoal, o que dá mais peso à afirmação sobre a proximidade de Deus na dor.",
+    reflection: [
+      "Relacionamento verdadeiro não desaparece nos momentos difíceis — na verdade, é frequentemente ali que se aprofunda. Deus não se afasta quando você sofre; o texto afirma o oposto: Ele se aproxima ainda mais.",
+      "'Coração quebrantado' não é uma condição que afasta Deus — é justamente a condição à qual Ele promete proximidade especial. Não há necessidade de esconder a dor para se qualificar à presença d'Ele.",
+      "Isso desafia a ideia de que sofrimento significa distância de Deus (uma suposição comum, mas bíblicamente equivocada). Muitas vezes é no quebrantamento que a presença de Deus se torna mais tangível."
+    ],
+    support: [
+      { ref: "Salmos 147:3", text: "Sara os quebrantados de coração, e liga-lhes as feridas." },
+      { ref: "2 Coríntios 1:3-4", text: "Deus de toda a consolação; o qual nos consola em toda a nossa tribulação." }
+    ],
+    questions: [
+      "Tenho, sem perceber, associado sofrimento a distância de Deus?",
+      "Em que momento de dor recente eu poderia ter percebido a proximidade de Deus, mas não percebi?",
+      "O que significaria permitir-me sentir a presença de Deus na dor, em vez de só buscar respostas rápidas?"
+    ],
+    steps: [
+      "Se você está passando por dor agora, permita-se sentir a proximidade de Deus, sem pressa por respostas.",
+      "Ore nomeando especificamente a dor, sem minimizá-la.",
+      "Busque uma pessoa de confiança para compartilhar essa dor, como extensão do cuidado de Deus."
+    ],
+    prayer: "Pai, obrigado por estares perto de mim mesmo quando meu coração está partido. Ajuda-me a sentir tua presença na dor, e não apenas buscar uma solução rápida para ela.",
+    challenge: "Se você conhece alguém com o coração quebrantado, seja hoje um sinal tangível da proximidade de Deus para essa pessoa."
+  },
+  22: {
+    title: "Ele ouve antes de você terminar de falar",
+    verseRef: "Isaías 65:24",
+    verse: "E será que, antes que clamem, eu responderei; e, estando eles ainda falando, eu ouvirei.",
+    context: "Essa promessa aparece numa visão profética de restauração completa, onde a comunicação entre Deus e seu povo se torna imediata e sem barreiras.",
+    reflection: [
+      "A rapidez de Deus em ouvir revela o quanto Ele está atento a você. Não é preciso repetir, insistir ou convencer — Ele já está inclinado para escutar antes mesmo de você formular completamente o pedido.",
+      "Isso contrasta com a experiência humana comum de sentir que precisamos 'gritar mais alto' para sermos ouvidos por Deus. A imagem bíblica é a oposta: proximidade instantânea, atenção constante.",
+      "Isso não significa que toda oração é respondida exatamente como pedimos — mas significa que a escuta de Deus não depende do nosso esforço ou eloquência."
+    ],
+    support: [
+      { ref: "Salmos 65:2", text: "Tu que ouves as orações, a ti virá toda a carne." },
+      { ref: "Jeremias 33:3", text: "Clama a mim, e responder-te-ei." }
+    ],
+    questions: [
+      "Tenho a sensação de que preciso 'convencer' Deus a me ouvir? De onde vem essa sensação?",
+      "Como mudaria minha oração se eu confiasse que já sou ouvido antes de terminar de falar?",
+      "Existe uma oração que tenho repetido por insegurança, achando que Deus não ouviu da primeira vez?"
+    ],
+    steps: [
+      "Ao orar hoje, faça uma pausa depois de cada pedido e descanse, confiando que Ele já ouviu.",
+      "Resista à tentação de repetir o pedido por insegurança.",
+      "Agradeça pela atenção constante de Deus, mesmo antes de você formular completamente o que precisa."
+    ],
+    prayer: "Senhor, obrigado por me ouvires antes mesmo de eu terminar de falar. Ajuda-me a orar com confiança, sem insistência ansiosa, sabendo que já estás atento a mim.",
+    challenge: "Hoje, faça uma oração breve e, em vez de repeti-la, descanse conscientemente na certeza de que foi ouvida."
+  },
+  23: {
+    title: "Filhos, não escravos",
+    verseRef: "Romanos 8:15",
+    verse: "Porque não recebestes o espírito de escravidão, para outra vez estardes em temor, mas recebestes o espírito de adoção de filhos, pelo qual clamamos: Aba, Pai.",
+    context: "Paulo escreve isso para uma comunidade cristã diversa, incluindo muitos que vinham de contextos religiosos rígidos e legalistas, e explica a nova identidade recebida em Cristo.",
+    reflection: [
+      "A identidade que Deus dá é de filho, não de servo temeroso. Isso muda completamente a dinâmica do relacionamento: você não se aproxima de Deus com medo de punição, mas com a confiança de quem pertence à família.",
+      "'Aba' é uma expressão aramaica íntima, próxima do nosso 'papai' — uma forma de tratamento carinhosa e familiar, não formal ou distante.",
+      "Viver como escravo é obedecer por medo de castigo; viver como filho é responder por amor e pertencimento. A mesma ação externa pode vir de motivações radicalmente diferentes."
+    ],
+    support: [
+      { ref: "Gálatas 4:6-7", text: "Enviou Deus ao vosso coração o Espírito de seu Filho, que clama: Aba, Pai... já não és mais servo, mas filho." },
+      { ref: "1 João 3:1", text: "Vede que grande amor nos tem concedido o Pai, que fôssemos chamados filhos de Deus." }
+    ],
+    questions: [
+      "Eu me relaciono com Deus mais como servo temeroso ou como filho confiante?",
+      "O que mudaria em minha oração se eu tratasse Deus como 'Aba, Pai' em vez de um juiz distante?",
+      "Existe algum medo de punição que ainda molda minha forma de me aproximar de Deus?"
+    ],
+    steps: [
+      "Hoje, ore chamando Deus de 'Pai' de forma consciente e pessoal, não apenas por hábito.",
+      "Identifique um momento onde você agiu por medo, e reavalie como filho agiria diferente.",
+      "Agradeça especificamente pela adoção como filho, e não como servo."
+    ],
+    prayer: "Aba, Pai, obrigado por me receberes como filho, não como servo temeroso. Ajuda-me a viver a partir dessa identidade de pertencimento, não de medo.",
+    challenge: "Ao longo do dia, substitua pensamentos de medo espiritual por lembranças conscientes: 'eu sou filho, não escravo'."
+  },
+  24: {
+    title: "Ele se alegra com sua adoração",
+    verseRef: "Salmos 22:3",
+    verse: "Mas tu és santo, tu que habitas [entre] os louvores de Israel.",
+    context: "Este salmo, atribuído a Davi, começa com um clamor de angústia profunda, mas se transforma progressivamente em uma declaração de confiança e louvor.",
+    reflection: [
+      "A adoração não é um ritual vazio para agradar um Deus distante — é o espaço onde Ele escolhe habitar. Quando você louva, não está apenas cumprindo uma tradição, está convidando a presença d'Ele para mais perto.",
+      "É notável que esse versículo sobre habitar nos louvores venha logo após um clamor de dor profunda ('Deus meu, Deus meu, por que me desamparaste?'). Adoração genuína não exige que tudo esteja bem — pode nascer até em meio à angústia.",
+      "Isso convida a repensar a adoração não como performance emocional, mas como um convite constante à presença de Deus, mesmo em dias difíceis."
+    ],
+    support: [
+      { ref: "Salmos 100:4", text: "Entrai por suas portas com ações de graças." },
+      { ref: "Hebreus 13:15", text: "Ofereçamos a Deus, continuamente, sacrifício de louvor." }
+    ],
+    questions: [
+      "Minha adoração costuma depender do meu humor, ou consigo louvar mesmo em dias difíceis?",
+      "O que significaria para mim 'convidar a presença de Deus' através do louvor hoje?",
+      "Existe alguma área de dor que eu poderia trazer a Deus através de adoração, e não só de queixa?"
+    ],
+    steps: [
+      "Reserve um momento hoje para agradecer a Deus em voz alta por três coisas específicas.",
+      "Se estiver passando por dificuldade, tente expressar isso a Deus também através de louvor, não só de pedido.",
+      "Ouça ou cante algo que expresse gratidão, mesmo que simples."
+    ],
+    prayer: "Senhor, que minha gratidão hoje seja um convite para tua presença. Ensina-me a te adorar mesmo nos dias difíceis, não apenas quando tudo está bem.",
+    challenge: "Escreva ou fale em voz alta uma frase de louvor específica, mesmo que hoje não seja um dia fácil."
+  },
+  25: {
+    title: "Nada pode separar você d'Ele",
+    verseRef: "Romanos 8:38-39",
+    verse: "Nem a morte, nem a vida, nem os anjos, nem os principados, nem as potestades, nem o presente, nem o porvir... poderá separar-nos do amor de Deus.",
+    context: "Paulo escreve essa declaração no auge de uma das passagens mais intensas do Novo Testamento sobre a segurança do relacionamento entre o crente e Deus em Cristo.",
+    reflection: [
+      "O compromisso de Deus com você não depende de circunstâncias externas. Nenhuma crise, fracasso pessoal ou distância emocional consegue romper o vínculo que Ele estabeleceu com você em Cristo.",
+      "A lista de Paulo é propositalmente extensa — cobrindo praticamente toda categoria imaginável de ameaça, incluindo forças espirituais, tempo e circunstâncias. A conclusão é: nada fica de fora dessa garantia.",
+      "Isso não elimina consequências de escolhas ou dificuldades da vida — mas garante que, no nível mais fundamental do relacionamento, o amor de Deus permanece inabalável."
+    ],
+    support: [
+      { ref: "João 10:28-29", text: "Ninguém as arrebatará da minha mão." },
+      { ref: "Salmos 103:11", text: "Assim como a altura dos céus está acima da terra, assim é grande a sua misericórdia." }
+    ],
+    questions: [
+      "Tenho temido 'perder' o amor de Deus por algum erro cometido?",
+      "Que 'categoria' da lista de Paulo mais ressoa com meus medos atuais — circunstâncias, fracasso, tempo?",
+      "Como viveria diferente hoje se realmente confiasse nessa segurança inabalável?"
+    ],
+    steps: [
+      "Releia o versículo em voz alta, nomeando especificamente o que você temia que pudesse te separar de Deus.",
+      "Escreva a lista de Paulo e, ao lado de cada item, escreva 'não pode me separar'.",
+      "Agradeça pela segurança desse relacionamento, independente das circunstâncias."
+    ],
+    prayer: "Pai, descanso na certeza de que nada pode me separar do teu amor. Nem meus erros, nem minhas circunstâncias, nem meus medos. Obrigado por essa segurança inabalável.",
+    challenge: "Escreva num lugar visível: 'nada pode me separar do amor de Deus' — como lembrete para os próximos dias difíceis."
+  },
+  26: {
+    title: "Ele caminha com você, não apenas à frente",
+    verseRef: "Deuteronômio 31:8",
+    verse: "O Senhor é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará.",
+    context: "Moisés fala isso a Josué, prestes a assumir a liderança do povo de Israel numa jornada incerta rumo à terra prometida, cheia de desafios reais pela frente.",
+    reflection: [
+      "Deus não apenas aponta o caminho de longe — Ele caminha ao seu lado nele. É a diferença entre um guia que dá instruções à distância e um companheiro que atravessa a jornada junto com você.",
+      "A dupla garantia — 'ele será contigo' e 'não te deixará' — responde diretamente ao medo mais comum de quem enfrenta uma jornada incerta: o medo do abandono no meio do caminho.",
+      "Isso significa que dificuldades no percurso não são sinal de que Deus se afastou — Ele prometeu companhia constante, não ausência de desafios."
+    ],
+    support: [
+      { ref: "Salmos 23:4", text: "Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo." },
+      { ref: "Mateus 28:20", text: "Eis que eu estou convosco todos os dias, até à consumação dos séculos." }
+    ],
+    questions: [
+      "Numa decisão que estou enfrentando agora, tenho pedido só direção, ou também companhia?",
+      "Já interpretei dificuldades no caminho como sinal de abandono de Deus? O que esse versículo diz sobre isso?",
+      "Como seria enfrentar meus desafios atuais lembrando conscientemente que Ele está comigo, não apenas à frente?"
+    ],
+    steps: [
+      "Em uma decisão que você está enfrentando, peça a Deus não apenas direção, mas companhia no processo.",
+      "Releia o versículo sempre que sentir medo do que vem pela frente.",
+      "Compartilhe com alguém de confiança um desafio atual, buscando apoio como extensão dessa companhia."
+    ],
+    prayer: "Senhor, obrigado por caminhares comigo, não apenas por me apontar o caminho. Ajuda-me a sentir tua presença constante nos desafios que enfrento agora.",
+    challenge: "Escreva o desafio atual que mais te preocupa e, ao lado, escreva: 'Ele caminha comigo nisso'."
+  },
+  27: {
+    title: "Ele conhece seus planos, mesmo quando você não sabe",
+    verseRef: "Jeremias 29:11",
+    verse: "Porque eu bem sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais.",
+    context: "Essa promessa foi escrita ao povo de Israel em exílio na Babilônia, uma temporada de incerteza extrema, longe da terra natal e sem previsão clara de retorno.",
+    reflection: [
+      "Relacionamento com Deus inclui confiar num futuro que você ainda não vê claramente. Mesmo em exílio, Deus afirma já ter um propósito de paz para o povo — não como negação da dificuldade presente, mas como garantia do que viria depois.",
+      "É importante notar que essa promessa não elimina o tempo de espera — o exílio ainda duraria décadas. Confiança no plano de Deus não significa ausência de processo difícil.",
+      "Isso é um convite a viver o presente incerto com esperança, sabendo que Deus já enxerga um propósito que ainda não é visível para você."
+    ],
+    support: [
+      { ref: "Provérbios 19:21", text: "Muitos propósitos há no coração do homem, mas o conselho do Senhor permanecerá." },
+      { ref: "Romanos 8:28", text: "Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus." }
+    ],
+    questions: [
+      "Existe uma área de incerteza atual onde preciso confiar num propósito que ainda não vejo?",
+      "Como a história do exílio (paciência em meio à espera) fala à minha situação presente?",
+      "O que mudaria se eu vivesse o presente incerto com esperança, em vez de ansiedade?"
+    ],
+    steps: [
+      "Escreva uma área de incerteza em sua vida e entregue-a conscientemente a Deus.",
+      "Releia o versículo lembrando que ele foi dito em meio a um tempo de espera real, não fácil.",
+      "Escolha uma atitude concreta de esperança para praticar nesta semana, apesar da incerteza."
+    ],
+    prayer: "Pai, confio nos teus planos para mim, mesmo sem enxergar tudo agora. Ajuda-me a viver com esperança em meio à incerteza, como quem sabe que há um propósito maior em curso.",
+    challenge: "Escreva uma frase de esperança para o seu 'eu futuro', baseada na confiança de que Deus já tem um plano de paz."
+  },
+  28: {
+    title: "Amor que não depende do seu desempenho",
+    verseRef: "Romanos 5:8",
+    verse: "Mas Deus prova o seu amor para conosco, em que Cristo morreu por nós, sendo nós ainda pecadores.",
+    context: "Paulo argumenta aqui que a maior prova do amor de Deus não veio depois de alguma melhora do ser humano, mas exatamente no ponto mais baixo — 'sendo nós ainda pecadores'.",
+    reflection: [
+      "O ponto mais profundo do amor de Deus é que ele não foi condicionado à sua boa conduta prévia. Ele te amou antes de qualquer mérito seu — e continua te amando independentemente do seu desempenho hoje.",
+      "Isso desafia diretamente uma mentalidade comum: a ideia de que precisamos 'melhorar primeiro' para sermos dignos de amor. A cruz prova exatamente o oposto — o amor veio primeiro, sem condição prévia.",
+      "Se você tem vivido uma fé baseada em performance — tentando compensar falhas com esforço espiritual extra — esse versículo é um convite a descansar num amor que já foi provado, de uma vez por todas, independente de você."
+    ],
+    support: [
+      { ref: "Efésios 2:8-9", text: "Porque pela graça sois salvos... não vem das obras, para que ninguém se glorie." },
+      { ref: "1 João 4:19", text: "Nós o amamos a ele porque ele nos amou primeiro." }
+    ],
+    questions: [
+      "Tenho me cobrado demais espiritualmente, como se precisasse 'compensar' minhas falhas?",
+      "O que significaria descansar hoje num amor que não depende do meu desempenho?",
+      "Como minha relação com Deus mudaria se eu vivesse a partir da graça já recebida, e não da tentativa de merecer mais?"
+    ],
+    steps: [
+      "Identifique uma área onde você tem se cobrado espiritualmente demais.",
+      "Ore reconhecendo que o amor de Deus por você já foi provado, independente de desempenho.",
+      "Pratique hoje um momento de descanso consciente nessa graça, sem tentar 'compensar' nada."
+    ],
+    prayer: "Senhor, obrigado por me amares antes que eu fizesse qualquer coisa para merecer. Ajuda-me a descansar nesse amor, e não viver tentando compensar minhas falhas.",
+    challenge: "Escreva a frase 'fui amado antes de merecer' e releia sempre que sentir que precisa 'compensar' algo diante de Deus."
+  },
+  29: {
+    title: "Ele celebra o seu retorno",
+    verseRef: "Lucas 15:7",
+    verse: "Digo-vos que assim haverá alegria no céu por um pecador que se arrepende, mais do que por noventa e nove justos que não necessitam de arrependimento.",
+    context: "Jesus conta essa parábola (a ovelha perdida) para religiosos que criticavam sua proximidade com pessoas consideradas pecadoras, revelando o coração de Deus diante do retorno de alguém distante.",
+    reflection: [
+      "Cada vez que você volta a se aproximar de Deus, isso gera celebração — não constrangimento. O céu não te recebe de volta com relutância ou cobrança, mas com festa genuína.",
+      "É notável que Jesus descreva mais alegria pelo retorno de um do que pela permanência dos noventa e nove — não porque o retorno vale mais, mas porque revela o quanto Deus valoriza cada pessoa individualmente, mesmo uma só.",
+      "Se você tem evitado voltar a Deus por vergonha, imaginando reprovação, essa parábola corrige essa expectativa: o que espera do outro lado é celebração, não constrangimento."
+    ],
+    support: [
+      { ref: "Lucas 15:10", text: "Há alegria diante dos anjos de Deus por um pecador que se arrepende." },
+      { ref: "Sofonias 3:17", text: "Regozijar-se-á em ti com júbilo." }
+    ],
+    questions: [
+      "Tenho evitado voltar a Deus por vergonha, imaginando reprovação ao invés de celebração?",
+      "Como mudaria minha atitude ao me aproximar de Deus se eu realmente cresse nessa alegria descrita por Jesus?",
+      "Existe alguém que eu poderia receber de volta com essa mesma alegria, refletindo o coração de Deus?"
+    ],
+    steps: [
+      "Se você está voltando a se aproximar de Deus depois de um tempo distante, receba isso como motivo de alegria.",
+      "Ore agradecendo pela celebração, não pela cobrança, que Deus tem por você.",
+      "Considere um gesto de acolhimento para alguém que está 'voltando' em sua própria jornada."
+    ],
+    prayer: "Pai, obrigado por celebrares o meu retorno a ti, em vez de me receberes com reprovação. Ajuda-me a voltar sempre que me afastar, confiando nessa alegria genuína.",
+    challenge: "Se você conhece alguém 'voltando' para a fé ou para Deus, seja hoje um sinal visível dessa celebração."
+  },
+  30: {
+    title: "Relacionamento é diário, não ocasional",
+    verseRef: "Lamentações 3:22-23",
+    verse: "As suas misericórdias se renovam cada manhã; grande é a tua fidelidade.",
+    context: "Este texto vem em meio a um livro de profundo lamento e dor pela destruição de Jerusalém — e, ainda assim, o autor encontra motivo de esperança na fidelidade diária de Deus.",
+    reflection: [
+      "Deus não se relaciona com você apenas em momentos especiais — Ele renova Sua presença todos os dias, inclusive nos dias comuns, cansativos ou difíceis. Relacionamento verdadeiro se constrói na rotina, não só nos picos espirituais.",
+      "'Cada manhã' sugere um ritmo — não uma experiência única e definitiva, mas uma renovação contínua que se repete, dia após dia, independente das circunstâncias.",
+      "Isso é especialmente significativo vindo de um contexto de tanta dor: mesmo quando tudo parece desmoronar, a fidelidade diária de Deus permanece constante, um novo começo a cada manhã."
+    ],
+    support: [
+      { ref: "Salmos 143:8", text: "Faze-me ouvir a tua benignidade pela manhã." },
+      { ref: "Salmos 90:14", text: "Farta-nos, de manhã, com a tua benignidade." }
+    ],
+    questions: [
+      "Eu vivo minha fé buscando 'picos espirituais' ocasionais, ou cultivo um relacionamento diário e constante?",
+      "Como mudaria minha manhã se eu conscientemente reconhecesse a fidelidade renovada de Deus antes de começar o dia?",
+      "Existe um dia recente 'comum' onde, olhando com atenção, percebo agora a fidelidade de Deus presente?"
+    ],
+    steps: [
+      "Comece a pensar no seu tempo diário com Deus não como obrigação religiosa, mas como encontro renovado a cada manhã.",
+      "Ao acordar amanhã, antes de checar o celular, agradeça por essa nova misericórdia diária.",
+      "Reflita ao fim do dia sobre um sinal específico da fidelidade de Deus que passou despercebido."
+    ],
+    prayer: "Senhor, obrigado por tuas misericórdias novas a cada manhã. Ajuda-me a viver o relacionamento contigo na rotina diária, não apenas em momentos especiais.",
+    challenge: "Amanhã de manhã, antes de qualquer outra coisa, reserve 1 minuto para agradecer pela fidelidade renovada de Deus naquele novo dia."
+  },
+  31: {
+    title: "Um relacionamento que dura para sempre",
+    verseRef: "João 3:16",
+    verse: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+    context: "Talvez o versículo mais conhecido da Bíblia, dito por Jesus numa conversa noturna com Nicodemos, um líder religioso que buscava entender mais sobre o Reino de Deus.",
+    reflection: [
+      "O relacionamento que Deus oferece não é limitado pelo tempo. Ele não busca apenas alguns anos da sua vida — Ele oferece eternidade de relacionamento com Ele, começando agora, não apenas depois da morte.",
+      "'Vida eterna', nas Escrituras, não é só duração infinita — é qualidade de relacionamento, conhecer a Deus intimamente (João 17:3). A eternidade começa no presente, na medida em que esse relacionamento se aprofunda hoje.",
+      "Encerrar este mês nesse versículo é, de certa forma, voltar ao início: tudo começou com um convite (Apocalipse 3:20) e termina com a garantia de que esse relacionamento, uma vez iniciado, não tem prazo de validade."
+    ],
+    support: [
+      { ref: "João 17:3", text: "E a vida eterna é esta: que te conheçam a ti, só, por único Deus verdadeiro." },
+      { ref: "1 João 5:11-12", text: "Deus nos deu a vida eterna; e esta vida está em seu Filho." }
+    ],
+    questions: [
+      "Eu vivo a fé pensando só num destino futuro, ou também num relacionamento presente que já é eterno?",
+      "O que aprendi neste mês sobre o desejo de Deus de se relacionar comigo?",
+      "Como quero continuar esse relacionamento diário daqui para frente?"
+    ],
+    steps: [
+      "Reserve um tempo para revisar mentalmente o que mais te marcou neste mês de estudos.",
+      "Escreva, em suas próprias palavras, o que significa para você esse relacionamento com Deus agora.",
+      "Faça um compromisso simples e realista para continuar cultivando esse relacionamento no mês seguinte."
+    ],
+    prayer: "Pai, escolho viver em relacionamento contigo, hoje e para sempre. Obrigado por este mês de reencontro com o teu coração. Continua me atraindo para mais perto de ti.",
+    challenge: "Encerre este mês escrevendo uma carta breve para Deus, respondendo ao convite d'Ele com suas próprias palavras."
+  }
+};
+
+const totalDays = 31;
+const grid = document.getElementById('daysGrid');
+const letterArea = document.getElementById('letterArea');
+
+function renderGrid(activeDay){
+  grid.innerHTML = '';
+  for(let d=1; d<=totalDays; d++){
+    const el = document.createElement('div');
+    const has = devotionals[d];
+    el.className = 'day-seal ' + (has ? 'ready' : 'pending') + (d===activeDay ? ' active' : '');
+    el.textContent = d;
+    if(has){
+      el.addEventListener('click', () => selectDay(d));
+    }
+    grid.appendChild(el);
+  }
+}
+
+function renderLetter(day){
+  const dv = devotionals[day];
+  if(!dv){
+    letterArea.innerHTML = `<div class="empty-state"><p>Este dia ainda está sendo escrito com mais profundidade — em breve estará disponível aqui.</p></div>`;
+    return;
+  }
+  letterArea.innerHTML = `
+    <div class="letter">
+      <div class="letter-day">Dia ${day} de agosto</div>
+      <h2>${dv.title}</h2>
+      <div class="verse-block">
+        <div class="ref">${dv.verseRef}</div>
+        <p>"${dv.verse}"</p>
+      </div>
+
+      <h3>Contexto</h3>
+      <p>${dv.context}</p>
+
+      <h3>Reflexão</h3>
+      ${dv.reflection.map(p => `<p>${p}</p>`).join('')}
+
+      <h3>Versículos de apoio</h3>
+      <div class="support-verses">
+        ${dv.support.map(s => `<div><span>${s.ref}</span>"${s.text}"</div>`).join('')}
+      </div>
+
+      <h3>Perguntas para reflexão</h3>
+      <ul class="question-list">
+        ${dv.questions.map(q => `<li>${q}</li>`).join('')}
+      </ul>
+
+      <h3>Aplicação prática</h3>
+      <ol class="steps">
+        ${dv.steps.map(s => `<li>${s}</li>`).join('')}
+      </ol>
+
+      <h3>Oração guiada</h3>
+      <div class="prayer-box"><p>${dv.prayer}</p></div>
+
+      <div class="challenge">
+        <span class="tag">Desafio do dia</span>
+        <p>${dv.challenge}</p>
+      </div>
+    </div>
+  `;
+}
+
+function selectDay(day){
+  renderGrid(day);
+  renderLetter(day);
+  letterArea.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+renderGrid(1);
+selectDay(1);
+
+// --- Navegação principal (abas) ---
+const tabs = document.querySelectorAll('.main-tab');
+const views = { estudo: document.getElementById('view-estudo'), depoimentos: document.getElementById('view-depoimentos'), doacao: document.getElementById('view-doacao') };
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    Object.values(views).forEach(v => v.style.display = 'none');
+    views[tab.dataset.view].style.display = 'block';
+  });
+});
+
+// --- Depoimentos (armazenamento apenas em memória nesta demonstração) ---
+let testimonies = [];
+const testimonyForm = document.getElementById('testimonyForm');
+const testimonyList = document.getElementById('testimonyList');
+const formNote = document.getElementById('formNote');
+
+function renderTestimonies(){
+  testimonyList.innerHTML = testimonies.map(t => `
+    <div class="testimony-card">
+      <div class="who">${t.nome}, ${t.idade} anos</div>
+      <p>"${t.testemunho}"</p>
+    </div>
+  `).join('');
+}
+
+testimonyForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = new FormData(testimonyForm);
+  testimonies.unshift({
+    nome: data.get('nome'),
+    idade: data.get('idade'),
+    testemunho: data.get('testemunho')
+  });
+  renderTestimonies();
+  testimonyForm.reset();
+  formNote.textContent = 'Obrigado por compartilhar! (neste protótipo o testemunho fica visível só nesta sessão — veja a observação abaixo sobre deixar isso permanente)';
+});
+</script>
+</body>
+</html>
